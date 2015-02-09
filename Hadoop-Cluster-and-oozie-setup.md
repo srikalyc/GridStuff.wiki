@@ -289,6 +289,14 @@ oozie.wf.application.path=${nameNode}/user/${user.name}/${examplesRoot}/map-redu
 outputDir=map-reduce
 ```
 
+**NOTE :** One of the below 3 is needed to launch workflow(or) coordinator(or) bundle respectively. 
+
+```
+oozie.wf.application.path
+oozie.coord.application.path
+oozie.bundle.application.path
+```
+
 Add to conf/oozie-site.xml
 
 ```
