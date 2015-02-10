@@ -34,14 +34,6 @@ etc/hadoop/mapred-site.xml
 	   <name>mapred.output.compression.type</name>        
 	   <value>BLOCK</value>
 	</property>	
-        <property>
-          <name>mapred.output.compress</name>
-          <value>true</value>
-        </property>
-        <property>
-           <name>mapred.output.compression.codec</name>
-           <value>org.apache.hadoop.io.compress.GzipCodec</value>
-        </property>
 </configuration>
 ```
 
@@ -111,7 +103,7 @@ etc/hadoop/core-site.xml
     <value>org.apache.hadoop.io.compress.GzipCodec</value>
   </property>
 ```
-
+However for Lzo / Gzip etc native library support is needed. GzipCodec implementation in java depends on zlib(native). So either you implement your own decompressor and compressor codec which is pure Java based.
 
 ```
 bin/hdfs namenode -format 
