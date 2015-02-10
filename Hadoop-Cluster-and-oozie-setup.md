@@ -18,10 +18,23 @@ etc/hadoop/hdfs-site.xml
 etc/hadoop/mapred-site.xml
 ```
 <configuration>
-    <property>
-        <name>mapreduce.framework.name</name>
-        <value>yarn</value>
-    </property>
+        <property>
+          <name>mapreduce.framework.name</name>
+          <value>yarn</value>
+        </property>
+	<property>
+	  <name>mapred.compress.map.output</name>
+	  <value>true</value>
+	</property>  
+	<property>     
+	   <name>mapred.map.output.compression.codec</name>
+	   <value>org.apache.hadoop.io.compress.GzipCodec</value>   
+	</property> 
+	<property>     
+	   <name>mapred.output.compression.type</name>        
+	   <value>BLOCK</value>
+	</property>	
+
 </configuration>
 ```
 
@@ -77,6 +90,19 @@ etc/hadoop/core-site.xml
     <value>com.hadoop.compression.lzo.LzoCodec</value>
   </property>
 </configuration>
+```
+**NOTE**: Instead of Lzo (which is GPL licenced and hence needs to be installed separately) we could use Gzip etc which can be configured as 
+
+```
+  <property>
+    <name>io.compression.codecs</name>
+    <value>org.apache.hadoop.io.compress.GzipCodec,org.apache.hadoop.io.compress.DefaultCodec,org.apache.hadoop.io.compress.BZip2Codec</value>
+  </property>
+
+  <property>
+    <name>io.compression.codec.lzo.class</name>
+    <value>org.apache.hadoop.io.compress.GzipCodec</value>
+  </property>
 ```
 
 
