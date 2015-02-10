@@ -103,7 +103,7 @@ etc/hadoop/core-site.xml
     <value>org.apache.hadoop.io.compress.GzipCodec</value>
   </property>
 ```
-However for Lzo / Gzip etc native library support is needed. GzipCodec implementation in java depends on zlib(native). So either you implement your own decompressor and compressor codec which is pure Java based. Read [this](http://hadoop.apache.org/docs/r2.5.2/hadoop-project-dist/hadoop-common/NativeLibraries.html) for more.
+However for Lzo / Gzip etc native library support is needed. GzipCodec implementation in java depends on zlib(native). So either you implement your own decompressor and compressor codec which is pure Java based. Read [this](http://hadoop.apache.org/docs/r2.5.2/hadoop-project-dist/hadoop-common/NativeLibraries.html) for more. Native libraries are not supported in Mac/Cygwin(though you can build one). 
 
 ```
 bin/hdfs namenode -format 
