@@ -34,7 +34,14 @@ etc/hadoop/mapred-site.xml
 	   <name>mapred.output.compression.type</name>        
 	   <value>BLOCK</value>
 	</property>	
-
+        <property>
+          <name>mapred.output.compress</name>
+          <value>true</value>
+        </property>
+        <property>
+           <name>mapred.output.compression.codec</name>
+           <value>org.apache.hadoop.io.compress.GzipCodec</value>
+        </property>
 </configuration>
 ```
 
